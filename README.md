@@ -1,16 +1,20 @@
-# Tarea 4 - Login de usuarios (Java + Swing + MySQL)
+# Tarea 4 - Login de usuarios (Java + Swing)
 
-## Abrir en Eclipse
-1. Descomprime el zip.
-2. File > Import > General > Existing Projects into Workspace > selecciona la carpeta Tarea4 > Finish.
-3. Descarga Connector/J (Platform Independent, ZIP), copia el .jar a la carpeta lib/ y renombralo a mysql-connector-j.jar
-4. Click derecho al proyecto > Refresh (F5).
-5. Edita usuario/clave en src/db/ConexionDB.java
-6. Click derecho en src/Main.java > Run As > Java Application
+Aplicacion de escritorio con login, registro, listado, actualizacion y eliminacion de usuarios.
 
-## POO
+## Como ejecutar
+1. Importar el proyecto en Eclipse (carpeta src con Main.java).
+2. Ejecutar Main.java (Run As > Java Application).
+3. Los usuarios se guardan en un archivo (usuarios.dat), no requiere configurar nada.
+
+## Almacenamiento (patron Fabrica)
+DAOFactory decide la implementacion de UsuarioDAO:
+- UsuarioDAOArchivo (por defecto): guarda en archivo.
+- UsuarioDAOMySQL: guarda en MySQL (cambiar TIPO = MYSQL en DAOFactory y configurar ConexionDB; requiere el conector MySQL Connector/J). Ver script.sql.
+
+## Programacion Orientada a Objetos
 - Abstraccion: Persona, VentanaBase, UsuarioDAO
 - Encapsulamiento: atributos privados + getters/setters
-- Herencia: Usuario extends Persona; ventanas extienden VentanaBase
-- Polimorfismo: getTipo(), construirInterfaz(), UsuarioDAO -> UsuarioDAOMySQL
+- Herencia: Usuario extends Persona; las ventanas extienden VentanaBase
+- Polimorfismo: getTipo(), construirInterfaz(), UsuarioDAO -> UsuarioDAOArchivo / UsuarioDAOMySQL
 - Patrones: Singleton (ConexionDB), Fabrica (DAOFactory)
